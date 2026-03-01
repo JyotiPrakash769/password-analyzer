@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PassEye | Advanced Security Analyzer</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+
+<body>
+    <div class="background-mesh"></div>
+    <div class="container">
+        <header>
+            <h1><i class="fa-solid fa-shield-halved"></i> PassEye</h1>
+            <p>Enterprise-Grade Password Security Analysis</p>
+        </header>
+
+        <section class="input-section glass-panel">
+            <div class="input-wrapper">
+                <input type="password" id="password-input" placeholder="Enter password to analyze..."
+                    autocomplete="off">
+                <button id="toggle-visibility"><i class="fa-solid fa-eye"></i></button>
+            </div>
+            <div class="controls">
+                <button id="generate-btn" class="btn primary-btn"><i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Generate Secure</button>
+            </div>
+        </section>
+
+        <section class="results-grid" style="display: none;" id="results-section">
+            <div class="card glass-panel highlight-card span-2">
+                <h3>Overall Strength</h3>
+                <h2 id="strength-text" class="strength-indicator">Evaluating...</h2>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar" id="strength-bar"></div>
+                </div>
+            </div>
+
+            <div class="card glass-panel">
+                <h3><i class="fa-solid fa-hourglass-end"></i> Crack Time</h3>
+                <h2 id="crack-time-display">0 seconds</h2>
+                <div class="hashcat-breakdown">
+                    <p><strong>MD5 (Fast):</strong> <span id="time-md5">...</span></p>
+                    <p><strong>Bcrypt (Slow):</strong> <span id="time-bcrypt">...</span></p>
+                    <p><strong>Argon2 (Slowest):</strong> <span id="time-argon2">...</span></p>
+                </div>
+            </div>
+
+            <div class="card glass-panel">
+                <h3><i class="fa-solid fa-calculator"></i> Entropy</h3>
+                <h2 id="entropy-display">0 Bits</h2>
+                <p class="subtext" id="charset-display">Charset Size: 0</p>
+            </div>
+
+            <div class="card glass-panel span-2 chart-card">
+                <h3>Security Profile</h3>
+                <div class="chart-container">
+                    <canvas id="securityChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card glass-panel span-2" id="patterns-card">
+                <h3><i class="fa-solid fa-triangle-exclamation"></i> Pattern Vulnerabilities</h3>
+                <ul id="patterns-list" class="pattern-list">
+                    <!-- JS Injected -->
+                </ul>
+            </div>
+
+            <div class="card glass-panel span-2">
+                <div style="display:flex; justify-content: space-between; align-items:flex-start">
+                    <div style="flex:1">
+                        <h3><i class="fa-solid fa-book"></i> Dictionary Match</h3>
+                        <div id="dictionary-result" class="status-badge safe">No Match</div>
+                        <p class="subtext" id="substring-match-text" style="margin-top: 10px;"></p>
+                    </div>
+                    <div style="flex:1">
+                        <h3><i class="fa-solid fa-database"></i> Zero-Knowledge HIBP</h3>
+                        <div id="hibp-result" class="status-badge safe">Not Pwned</div>
+                        <p class="subtext" id="hibp-match-text" style="margin-top: 10px;">Checked safely via k-Anonymity
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="/js/app.js"></script>
+</body>
+
+</html>

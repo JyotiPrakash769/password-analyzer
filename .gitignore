@@ -1,0 +1,5 @@
+.vscode/
+build/
+server.py
+server.py.orig
+__pycache__/
